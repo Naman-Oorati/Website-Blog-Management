@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Impact Blog</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 200px;
+        }
+
+        /* Blog Post Styles */
+        .blog-post {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(247, 250, 252, 0.9));
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-post::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .blog-post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .blog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .blog-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .blog-title:hover {
+            color: #667eea;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9rem;
+            color: #666;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .blog-category {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .blog-summary {
+            color: #666;
+            margin: 15px 0;
+            line-height: 1.7;
+        }
+
+        .blog-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            border-radius: 25px;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.3);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            box-shadow: 0 6px 20px rgba(220, 53, 69, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        /* Reading View */
+        .blog-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #444;
+            margin: 25px 0;
+        }
+
+        .blog-content h2, .blog-content h3 {
+            margin: 25px 0 15px 0;
+            color: #333;
+        }
+
+        .blog-content p {
+            margin-bottom: 15px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 200px;
+            }
+
+            .content-section {
+                padding: 20px;
+            }
+
+            .blog-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .blog-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .blog-post {
+                padding: 20px;
+            }
+
+            .blog-title {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Search and Filter */
+        .search-filter {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-select {
+            min-width: 150px;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        /* Animation for new posts */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .blog-post.new-post {
+            animation: slideIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Social Impact Blog</h1>
+            <p class="subtitle">Sharing stories that matter, driving change that counts</p>
+            <div class="nav-buttons">
+                <button class="btn" onclick="showSection('home')">📚 All Posts</button>
+                <button class="btn" onclick="showSection('create')">✍️ Write Post</button>
+            </div>
+        </header>
+
+        <!-- Home Section -->
+        <div id="home-section" class="content-section">
+            <div class="search-filter">
+                <input type="text" class="search-input" placeholder="🔍 Search posts..." oninput="filterPosts()">
+                <select class="filter-select" onchange="filterPosts()">
+                    <option value="">All Categories</option>
+                    <option value="Environment">🌱 Environment</option>
+                    <option value="Social Justice">⚖️ Social Justice</option>
+                    <option value="Education">📚 Education</option>
+                    <option value="Healthcare">🏥 Healthcare</option>
+                    <option value="Technology">💻 Technology</option>
+                    <option value="Community">🤝 Community</option>
+                </select>
+            </div>
+            <div id="blog-list">
+                <div class="empty-state">
+                    <h3>No posts yet</h3>
+                    <p>Be the first to share your thoughts on social issues!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Post Section -->
+        <div id="create-section" class="content-section hidden">
+            <h2 id="form-title">✍️ Create New Post</h2>
+            <form id="blog-form">
+                <div class="form-group">
+                    <label for="title">Title *</label>
+                    <input type="text" id="title" required placeholder="Enter a compelling title...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="author">Author *</label>
+                    <input type="text" id="author" required placeholder="Your name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Environment">🌱 Environment</option>
+                        <option value="Social Justice">⚖️ Social Justice</option>
+                        <option value="Education">📚 Education</option>
+                        <option value="Healthcare">🏥 Healthcare</option>
+                        <option value="Technology">💻 Technology</option>
+                        <option value="Community">🤝 Community</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="summary">Summary *</label>
+                    <textarea id="summary" required placeholder="Brief summary of your post (1-2 sentences)..." maxlength="200"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="content">Content *</label>
+                    <textarea id="content" required placeholder="Share your thoughts, experiences, and insights..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success">📝 Publish Post</button>
+                    <button type="button" class="btn btn-secondary" onclick="cancelEdit()">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Read Post Section -->
+        <div id="read-section" class="content-section hidden">
+            <button class="btn btn-secondary" onclick="showSection('home')" style="margin-bottom: 20px;">← Back to Posts</button>
+            <div id="full-post-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let blogs = JSON.parse(localStorage.getItem('socialBlogs')) || [];
+        let editingIndex = -1;
+        let currentSection = 'home';
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            renderBlogList();
+            
+            // Add sample posts if none exist
+            if (blogs.length === 0) {
+                addSamplePosts();
+            }
+        });
+
+        // Add sample posts for demonstration
+        function addSamplePosts() {
+            const samplePosts = [
+                {
+                    title: "The Power of Community Gardens in Urban Food Security",
+                    author: "Maria Rodriguez",
+                    category: "Environment",
+                    summary: "Exploring how community gardens are transforming neighborhoods and addressing food insecurity in urban areas.",
+                    content: "Community gardens have emerged as powerful tools for addressing food insecurity while strengthening neighborhood bonds. In cities across the globe, vacant lots are being transformed into thriving green spaces that provide fresh produce, educational opportunities, and social connection.\n\nThese gardens do more than just grow food – they grow communities. Families come together to tend shared plots, children learn where their food comes from, and neighbors who might never have spoken become friends over shared harvests.\n\nThe environmental benefits are equally impressive. Urban gardens help reduce the heat island effect, manage stormwater runoff, and increase biodiversity in concrete jungles. They also reduce the carbon footprint of food by eliminating long-distance transportation.\n\nAs we face growing challenges around food security and climate change, community gardens offer a grassroots solution that addresses multiple issues simultaneously. They remind us that sometimes the most powerful changes start small, in our own backyards.",
+                    date: new Date(2024, 4, 15).toISOString()
+                },
+                {
+                    title: "Digital Divide: Bridging Educational Inequalities in Rural Communities",
+                    author: "James Thompson",
+                    category: "Education",
+                    summary: "Examining the challenges and innovative solutions for providing equal access to digital education in underserved areas.",
+                    content: "The COVID-19 pandemic starkly highlighted the digital divide that separates urban and rural communities, particularly in education. While city students adapted to online learning, many rural students found themselves without reliable internet or devices, falling further behind.\n\nThis digital gap isn't just about technology – it's about opportunity. Students without reliable internet access struggle to complete assignments, participate in virtual classrooms, and access the vast educational resources available online.\n\nInnovative solutions are emerging from unexpected places. Mobile learning labs travel to remote areas, satellite internet programs are expanding coverage, and community partnerships are providing device lending programs. Some schools have created Wi-Fi hotspots in parking lots, allowing students to access the internet safely.\n\nAddressing the digital divide requires coordinated effort from governments, private companies, and communities. The goal isn't just connectivity – it's ensuring every child has the tools they need to succeed in an increasingly digital world.",
+                    date: new Date(2024, 3, 22).toISOString()
+                }
+            ];
+            
+            blogs.push(...samplePosts);
+            saveBlogs();
+            renderBlogList();
+        }
+
+        // Show specific section
+        function showSection(section) {
+            document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(section + '-section').classList.remove('hidden');
+            currentSection = section;
+            
+            if (section === 'home') {
+                renderBlogList();
+            }
+        }
+
+        // Handle form submission
+        document.getElementById('blog-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('title').value.trim();
+            const author = document.getElementById('author').value.trim();
+            const category = document.getElementById('category').value;
+            const summary = document.getElementById('summary').value.trim();
+            const content = document.getElementById('content').value.trim();
+            
+            if (!title || !author || !category || !summary || !content) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            const blog = {
+                title,
+                author,
+                category,
+                summary,
+                content,
+                date: new Date().toISOString()
+            };
+            
+            if (editingIndex >= 0) {
+                blogs[editingIndex] = blog;
+                editingIndex = -1;
+            } else {
+                blogs.unshift(blog);
+            }
+            
+            saveBlogs();
+            resetForm();
+            showSection('home');
+            renderBlogList();
+        });
+
+        // Save blogs to localStorage
+        function saveBlogs() {
+            localStorage.setItem('socialBlogs', JSON.stringify(blogs));
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('blog-form').reset();
+            document.getElementById('form-title').textContent = '✍️ Create New Post';
+            editingIndex = -1;
+        }
+
+        // Cancel edit
+        function cancelEdit() {
+            resetForm();
+            showSection('home');
+        }
+
+        // Render blog list
+        function renderBlogList() {
+            const blogList = document.getElementById('blog-list');
+            
+            if (blogs.length === 0) {
+                blogList.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No posts yet</h3>
+                        <p>Be the first to share your thoughts on social issues!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            blogList.innerHTML = blogs.map((blog, index) => `
+                <div class="blog-post">
+                    <div class="blog-header">
+                        <div>
+                            <h3 class="blog-title" onclick="readPost(${index})">${blog.title}</h3>
+                            <div class="blog-meta">
+                                <span class="blog-category">${blog.category}</span>
+                                <span>👤 ${blog.author}</span>
+                                <span>📅 ${formatDate(blog.date)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="blog-summary">${blog.summary}</p>
+                    <div class="blog-actions">
+                        <button class="btn btn-small btn-secondary" onclick="readPost(${index})">📖 Read</button>
+                        <button class="btn btn-small" onclick="editPost(${index})">✏️ Edit</button>
+                        <button class="btn btn-small btn-danger" onclick="deletePost(${index})">🗑️ Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        // Read post
+        function readPost(index) {
+            const blog = blogs[index];
+            document.getElementById('full-post-content').innerHTML = `
+                <div class="blog-post">
+                    <h1 class="blog-title">${blog.title}</h1>
+                    <div class="blog-meta" style="margin-bottom: 30px;">
+                        <span class="blog-category">${blog.category}</span>
+                        <span>👤 ${blog.author}</span>
+                        <span>📅 ${formatDate(blog.date)}</span>
+                    </div>
+                    <div class="blog-content">${blog.content.replace(/\n/g, '<br><br>')}</div>
+                    <div class="blog-actions" style="margin-top: 30px;">
+                        <button class="btn btn-small" onclick="editPost(${index})">✏️ Edit</button>
+                        <button class="btn btn-small btn-danger" onclick="deletePost(${index})">🗑️ Delete</button>
+                    </div>
+                </div>
+            `;
+            showSection('read');
+        }
+
+        // Edit post
+        function editPost(index) {
+            const blog = blogs[index];
+            editingIndex = index;
+            
+            document.getElementById('title').value = blog.title;
+            document.getElementById('author').value = blog.author;
+            document.getElementById('category').value = blog.category;
+            document.getElementById('summary').value = blog.summary;
+            document.getElementById('content').value = blog.content;
+            document.getElementById('form-title').textContent = '✏️ Edit Post';
+            
+            showSection('create');
+        }
+
+        // Delete post
+        function deletePost(index) {
+            if (confirm('Are you sure you want to delete this post?')) {
+                blogs.splice(index, 1);
+                saveBlogs();
+                
+                if (currentSection === 'read') {
+                    showSection('home');
+                } else {
+                    renderBlogList();
+                }
+            }
+        }
+
+        // Filter posts
+        function filterPosts() {
+            const searchTerm = document.querySelector('.search-input').value.toLowerCase();
+            const categoryFilter = document.querySelector('.filter-select').value;
+            
+            const filteredBlogs = blogs.filter(blog => {
+                const matchesSearch = blog.title.toLowerCase().includes(searchTerm) ||
+                                    blog.content.toLowerCase().includes(searchTerm) ||
+                                    blog.author.toLowerCase().includes(searchTerm);
+                const matchesCategory = !categoryFilter || blog.category === categoryFilter;
+                
+                return matchesSearch && matchesCategory;
+            });
+            
+            const blogList = document.getElementById('blog-list');
+            
+            if (filteredBlogs.length === 0) {
+                blogList.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No posts found</h3>
+                        <p>Try adjusting your search or filter criteria.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            blogList.innerHTML = filteredBlogs.map((blog, originalIndex) => {
+                const actualIndex = blogs.indexOf(blog);
+                return `
+                    <div class="blog-post">
+                        <div class="blog-header">
+                            <div>
+                                <h3 class="blog-title" onclick="readPost(${actualIndex})">${blog.title}</h3>
+                                <div class="blog-meta">
+                                    <span class="blog-category">${blog.category}</span>
+                                    <span>👤 ${blog.author}</span>
+                                    <span>📅 ${formatDate(blog.date)}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="blog-summary">${blog.summary}</p>
+                        <div class="blog-actions">
+                            <button class="btn btn-small btn-secondary" onclick="readPost(${actualIndex})">📖 Read</button>
+                            <button class="btn btn-small" onclick="editPost(${actualIndex})">✏️ Edit</button>
+                            <button class="btn btn-small btn-danger" onclick="deletePost(${actualIndex})">🗑️ Delete</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>
